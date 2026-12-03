@@ -18,12 +18,16 @@ package com.okta.spring.boot.oauth.env
 import com.github.tomakehurst.wiremock.WireMockServer
 import com.github.tomakehurst.wiremock.client.WireMock
 import com.okta.spring.boot.oauth.HttpMock
+import org.springframework.boot.EnvironmentPostProcessor
+import org.springframework.core.io.UrlResource
+import org.springframework.core.io.support.PropertiesLoaderUtils
 import org.springframework.core.env.Environment
 import org.springframework.core.env.MapPropertySource
 import org.springframework.mock.env.MockEnvironment
 import org.testng.annotations.Test
 
 import static org.hamcrest.MatcherAssert.assertThat
+import static org.hamcrest.Matchers.hasItem
 import static org.hamcrest.Matchers.is
 import static org.hamcrest.Matchers.nullValue
 
@@ -161,4 +165,14 @@ class OktaOAuth2PropertiesMappingEnvironmentPostProcessorTest implements HttpMoc
         return environment
     }
 
+    @Test
+    void registeredAsSpringBootEnvironmentPostProcessor() {
+        // Spring Boot 4.2 removed org.springframework.boot.env.EnvironmentPostProcessor, so a post-processor
+        // registered under that key in spring.factories never runs.
+        def registered = getClass().classLoader.getResources("META-INF/spring.factories").toList().collectMany {
+            PropertiesLoaderUtils.loadProperties(new UrlResource(it))
+                    .getProperty(EnvironmentPostProcessor.name, "").split(",")*.trim()
+        }
+        assertThat registered, hasItem(OktaOAuth2PropertiesMappingEnvironmentPostProcessor.name)
+    }
 }
