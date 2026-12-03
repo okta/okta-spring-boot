@@ -167,8 +167,6 @@ class OktaOAuth2PropertiesMappingEnvironmentPostProcessorTest implements HttpMoc
 
     @Test
     void registeredAsSpringBootEnvironmentPostProcessor() {
-        // Spring Boot 4.2 removed org.springframework.boot.env.EnvironmentPostProcessor, so a post-processor
-        // registered under that key in spring.factories never runs.
         def registered = getClass().classLoader.getResources("META-INF/spring.factories").toList().collectMany {
             PropertiesLoaderUtils.loadProperties(new UrlResource(it))
                     .getProperty(EnvironmentPostProcessor.name, "").split(",")*.trim()
