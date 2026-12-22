@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+- Upgraded Spring Boot to 4.0.11 (Spring Security 7.0.10, Spring Framework 7.0.12, Tomcat 11.0.30, Netty 4.2.22.Final)
+  to fix CVE-2026-40976, CVE-2026-40971, CVE-2026-40974, CVE-2026-42581 and CVE-2026-42584
+- Thymeleaf in the hosted-login example is now managed by Spring Boot (3.1.7) to fix CVE-2026-40477,
+  CVE-2026-40478 and CVE-2026-41901
+- Upgraded Bouncy Castle (bcprov, bcpkix, bcutil) to 1.87 to fix CVE-2026-5588 and CVE-2025-8916
+- Aligned logback-classic with Spring Boot's logback-core (1.5.38)
+- Removed OWASP suppressions for netty 4.2.9.Final and jackson 3.0.x that no longer apply
+
 ## [3.1.0] - 2026-02-24
 
 ### ⚠️ BREAKING CHANGES
